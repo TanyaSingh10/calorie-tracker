@@ -2,7 +2,9 @@ from django.shortcuts import render, redirect
 from .models import Food, Consume
 # Create your views here.
 
+from django.contrib.auth.decorators import login_required
 
+@login_required
 def index(request):
 
     if request.method == "POST":
@@ -16,8 +18,8 @@ def index(request):
     else:
         foods = Food.objects.all()
     consumed_food = Consume.objects.filter(user=request.user)
-
-    return render(request, 'myapp/index.html', {'foods': foods, 'consumed_food': consumed_food})
+    return render(request, 'myapp/index.html', {'consumed_food': consumed_food})
+    # return render(request, 'myapp/index.html', {'foods': foods, 'consumed_food': consumed_food})
 
 
 def delete_consume(request, id):
